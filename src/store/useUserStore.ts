@@ -1,28 +1,35 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+type Booking = {
+  id: string;
+  pnr_code: string;
+  status: string;
+  total_price: number;
+};
+
 interface UserStore {
-  session: any;
+  sessionToken: string | null;
 
-  bookings: any[];
+  bookings: Booking[];
 
-  setSession: (session: any) => void;
+  setSessionToken: (token: string | null) => void;
 
-  setBookings: (bookings: any[]) => void;
+  setBookings: (bookings: Booking[]) => void;
 
-  clear: () => void;
+  reset: () => void;
 }
 
 export const useUserStore = create<UserStore>()(
   persist(
     (set) => ({
-      session: null,
+      sessionToken: null,
 
       bookings: [],
 
-      setSession: (session) =>
+      setSessionToken: (token) =>
         set({
-          session,
+          sessionToken: token,
         }),
 
       setBookings: (bookings) =>
@@ -30,9 +37,10 @@ export const useUserStore = create<UserStore>()(
           bookings,
         }),
 
-      clear: () =>
+      reset: () =>
         set({
-          session: null,
+          sessionToken: null,
+
           bookings: [],
         }),
     }),
@@ -40,7 +48,7 @@ export const useUserStore = create<UserStore>()(
       name: "user-store",
 
       partialize: (state) => ({
-        session: state.session,
+        sessionToken: state.sessionToken,
       }),
     },
   ),

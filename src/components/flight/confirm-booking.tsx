@@ -1,15 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createBooking } from "@/actions/bookings/create-booking";
 import { useFlightStore } from "@/store/useFlightStore";
 
 export default function ConfirmBooking({ flightId }: { flightId: string }) {
+  const router = useRouter();
+
   const [loading, setLoading] = useState(false);
 
   const seat = useFlightStore((state) => state.selectedSeat);
 
   const passenger = useFlightStore((state) => state.passengerForm);
+
+  const reset = useFlightStore((state) => state.reset);
 
   async function handleConfirm() {
     try {
@@ -22,11 +27,17 @@ export default function ConfirmBooking({ flightId }: { flightId: string }) {
 
       const booking = await createBooking({
         flightId,
+
         seatId: seat.id,
+
         passenger,
       });
 
-      alert(`Booking Confirmed\nPNR: ${booking.pnr}`);
+      // Assignment requirement
+      // clear persisted booking state
+      reset();
+
+      router.push(`/booking-success/${booking.pnr_code}`);
     } catch (error) {
       alert(error instanceof Error ? error.message : "Booking failed");
     } finally {
@@ -35,15 +46,25 @@ export default function ConfirmBooking({ flightId }: { flightId: string }) {
   }
 
   return (
-    <div className="max-w-lg">
+    <div className="max-w-lg mx-auto">
       <h1 className="text-3xl font-bold mb-6">Confirm Booking</h1>
 
       <div className="border rounded p-4 space-y-2">
-        <p>Passenger: {passenger.fullName}</p>
+        <p>
+          <strong>Passenger:</strong> {passenger.fullName}
+        </p>
 
-        <p>Seat: {seat?.seat_number}</p>
+        <p>
+          <strong>Seat:</strong> {seat?.seat_number}
+        </p>
 
-        <p>Nationality: {passenger.nationality}</p>
+        <p>
+          <strong>Class:</strong> {seat?.class}
+        </p>
+
+        <p>
+          <strong>Nationality:</strong> {passenger.nationality}
+        </p>
       </div>
 
       <button
@@ -55,6 +76,11 @@ export default function ConfirmBooking({ flightId }: { flightId: string }) {
           py-2
           border
           rounded
+          w-full
+          bg-blue-500
+          text-white
+          hover:bg-blue-600
+          transition
         "
       >
         {loading ? "Processing..." : "Confirm Booking"}

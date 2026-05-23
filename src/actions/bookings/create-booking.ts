@@ -47,26 +47,27 @@ export async function createBooking(payload: CreateBookingPayload) {
     throw new Error("Seat not found");
   }
 
-  if (!seat.is_available) {
-    throw new Error("Seat already booked");
-  }
-
-  // reserve seat
-  const { error: reserveError } = await supabase
-    .from("seats")
-    .update({
-      is_available: false,
-    })
-    .eq("id", payload.seatId);
+  // RPC seat reservation
+  const { data: reserved, error: reserveError } = await supabase.rpc(
+    "reserve_seat",
+    {
+      p_seat_id: payload.seatId,
+    },
+  );
 
   if (reserveError) {
     throw new Error(reserveError.message);
+  }
+
+  if (!reserved) {
+    throw new Error("Seat already booked");
   }
 
   const totalPrice = Number(flight.base_price) + Number(seat.extra_fee);
 
   const pnrCode = generatePNR();
 
+  // booking
   const { data: booking, error: bookingError } = await supabase
     .from("bookings")
     .insert({
@@ -89,6 +90,7 @@ export async function createBooking(payload: CreateBookingPayload) {
     throw new Error(bookingError.message);
   }
 
+  // passenger
   const { error: passengerError } = await supabase.from("passengers").insert({
     booking_id: booking.id,
 

@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import { Flight, Seat } from "@/types/flight";
+
 type SearchQuery = {
   origin: string;
   destination: string;
@@ -18,9 +20,9 @@ type PassengerForm = {
 interface FlightStore {
   searchQuery: SearchQuery;
 
-  selectedFlight: any | null;
+  selectedFlight: Flight | null;
 
-  selectedSeat: any | null;
+  selectedSeat: Seat | null;
 
   bookingStep: number;
 
@@ -28,9 +30,9 @@ interface FlightStore {
 
   setSearchQuery: (query: SearchQuery) => void;
 
-  setSelectedFlight: (flight: any) => void;
+  setSelectedFlight: (flight: Flight) => void;
 
-  setSelectedSeat: (seat: any) => void;
+  setSelectedSeat: (seat: Seat) => void;
 
   setPassengerForm: (form: PassengerForm) => void;
 

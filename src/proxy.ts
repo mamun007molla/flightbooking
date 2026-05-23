@@ -24,7 +24,21 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const pathname = request.nextUrl.pathname;
+
+  const protectedRoutes = ["/search", "/my-bookings", "/confirm-booking"];
+
+  const isProtected =
+    protectedRoutes.some((route) => pathname.startsWith(route)) ||
+    pathname.startsWith("/booking/");
+
+  if (isProtected && !user) {
+    return NextResponse.redirect(new URL("/auth/login", request.url));
+  }
 
   return response;
 }

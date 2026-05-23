@@ -1,15 +1,26 @@
+import CancelBookingButton from "./cancel-booking-button";
+import RescheduleButton from "./reschedule-button";
+
 export default function BookingCard({ booking }: { booking: any }) {
   return (
     <div className="border rounded p-4 shadow-sm">
       <div className="flex justify-between items-center">
         <h2 className="text-xl font-bold">{booking.flights?.flight_no}</h2>
 
-        <span className="text-sm border px-2 py-1 rounded">
+        <span
+          className="
+          border
+          px-3
+          py-1
+          rounded
+          text-sm
+          "
+        >
           {booking.status}
         </span>
       </div>
 
-      <div className="mt-3 space-y-1">
+      <div className="mt-4 space-y-2">
         <p>
           <strong>Route:</strong> {booking.flights?.origin}
           {" → "}
@@ -37,6 +48,14 @@ export default function BookingCard({ booking }: { booking: any }) {
           <strong>Total:</strong> ৳{booking.total_price}
         </p>
       </div>
+
+      {booking.status === "confirmed" && (
+        <div className="mt-4 flex gap-2">
+          <CancelBookingButton bookingId={booking.id} />
+
+          <RescheduleButton bookingId={booking.id} />
+        </div>
+      )}
     </div>
   );
 }
