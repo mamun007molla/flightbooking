@@ -33,8 +33,6 @@ export default function ConfirmBooking({ flightId }: { flightId: string }) {
         passenger,
       });
 
-      // Assignment requirement
-      // clear persisted booking state
       reset();
 
       router.push(`/booking-success/${booking.pnr_code}`);
@@ -46,44 +44,118 @@ export default function ConfirmBooking({ flightId }: { flightId: string }) {
   }
 
   return (
-    <div className="max-w-lg mx-auto">
-      <h1 className="text-3xl font-bold mb-6">Confirm Booking</h1>
-
-      <div className="border rounded p-4 space-y-2">
-        <p>
-          <strong>Passenger:</strong> {passenger.fullName}
+    <div className="max-w-lg mx-auto px-4 py-8">
+      <div className="mb-8">
+        <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-1">
+          Step 3 of 3
         </p>
-
-        <p>
-          <strong>Seat:</strong> {seat?.seat_number}
+        <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+          Confirm Booking
+        </h1>
+        <p className="text-slate-500 text-sm mt-1">
+          Review your details before confirming
         </p>
+      </div>
 
-        <p>
-          <strong>Class:</strong> {seat?.class}
-        </p>
+      {/* Details card */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-5">
+        {/* Card header */}
+        <div className="bg-slate-900 px-5 py-3">
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest">
+            Booking Summary
+          </p>
+        </div>
 
-        <p>
-          <strong>Nationality:</strong> {passenger.nationality}
-        </p>
+        {/* Perforation */}
+        <div className="relative flex items-center">
+          <div className="w-4 h-4 rounded-full bg-slate-100 -ml-2 z-10" />
+          <div className="flex-1 border-t-2 border-dashed border-slate-100 mx-1" />
+          <div className="w-4 h-4 rounded-full bg-slate-100 -mr-2 z-10" />
+        </div>
+
+        {/* Detail rows */}
+        <div className="px-5 py-4 grid grid-cols-2 gap-x-6 gap-y-4">
+          <div>
+            <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+              Passenger
+            </p>
+            <p className="text-slate-800 text-sm font-semibold">
+              {passenger.fullName}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+              Nationality
+            </p>
+            <p className="text-slate-800 text-sm font-semibold">
+              {passenger.nationality}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+              Seat
+            </p>
+            <p className="text-slate-800 text-sm font-semibold">
+              {seat?.seat_number}
+            </p>
+          </div>
+
+          <div>
+            <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+              Class
+            </p>
+            <p className="text-slate-800 text-sm font-semibold capitalize">
+              {seat?.class}
+            </p>
+          </div>
+        </div>
       </div>
 
       <button
         onClick={handleConfirm}
         disabled={loading}
         className="
-          mt-4
-          px-4
-          py-2
-          border
-          rounded
-          w-full
-          bg-blue-500
-          text-white
-          hover:bg-blue-600
-          transition
+          w-full py-3 rounded-xl
+          bg-slate-900 text-white
+          text-sm font-semibold tracking-wide
+          hover:bg-slate-700
+          disabled:opacity-50 disabled:cursor-not-allowed
+          transition-all duration-200
+          flex items-center justify-center gap-2
         "
       >
-        {loading ? "Processing..." : "Confirm Booking"}
+        {loading ? (
+          <>
+            <svg
+              className="animate-spin h-4 w-4 text-white"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v8z"
+              />
+            </svg>
+            <span>Processing...</span>
+          </>
+        ) : (
+          <>
+            <span>✈</span>
+            <span>Confirm Booking</span>
+          </>
+        )}
       </button>
     </div>
   );

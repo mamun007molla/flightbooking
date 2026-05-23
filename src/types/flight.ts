@@ -18,7 +18,7 @@ export type Flight = {
 
 export type Seat = {
   id: string;
-
+  
   seat_number: string;
 
   class: "economy" | "business" | "first";

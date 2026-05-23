@@ -32,13 +32,18 @@ export default function CancelBookingButton({
     <button
       onClick={handleCancel}
       className="
-        border
-        px-3
-        py-1
-        rounded
+        flex items-center gap-1.5
+        px-4 py-2 rounded-xl
+        text-sm font-semibold tracking-wide
+        text-red-500
+        border border-red-200
+        bg-red-50
+        hover:bg-red-500 hover:text-white hover:border-red-500
+        transition-all duration-200
       "
     >
-      Cancel
+      <span>✕</span>
+      <span>Cancel</span>
     </button>
   );
 }

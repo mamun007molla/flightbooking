@@ -2,9 +2,7 @@ import PassengerForm from "@/components/flight/passenger-form";
 
 export default function PassengerPage() {
   return (
-    <main className="p-10">
-      <h1 className="text-3xl font-bold mb-6">Passenger Information</h1>
-
+    <main className="min-h-screen px-6 py-10 max-w-2xl mx-auto">
       <PassengerForm />
     </main>
   );

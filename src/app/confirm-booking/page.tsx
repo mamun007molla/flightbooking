@@ -10,7 +10,7 @@ export default async function Page({
   const params = await searchParams;
 
   return (
-    <main className="p-10">
+    <main className="min-h-screen px-6 py-10 max-w-2xl mx-auto">
       <ConfirmBooking flightId={params.flightId || ""} />
     </main>
   );

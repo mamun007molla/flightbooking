@@ -1,5 +1,6 @@
 import "./globals.css";
 import Navbar from "@/components/layout/navbar";
+
 export const metadata = {
   title: "Flight Booking",
   description: "Flight Management Application",
@@ -12,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-slate-50 text-slate-900 antialiased min-h-screen">
         <Navbar />
         {children}
       </body>

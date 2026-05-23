@@ -3,56 +3,118 @@ import RescheduleButton from "./reschedule-button";
 
 export default function BookingCard({ booking }: { booking: any }) {
   return (
-    <div className="border rounded p-4 shadow-sm">
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl font-bold">{booking.flights?.flight_no}</h2>
+    <div className="relative bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100 max-w-md w-full font-mono">
+      {/* Header strip */}
+      <div className="bg-slate-900 px-6 py-4 flex justify-between items-center">
+        <div>
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+            Flight
+          </p>
+          <h2 className="text-white text-2xl font-bold tracking-tight">
+            {booking.flights?.flight_no}
+          </h2>
+        </div>
 
         <span
-          className="
-          border
-          px-3
-          py-1
-          rounded
-          text-sm
-          "
+          className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${
+            booking.status === "confirmed"
+              ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
+              : booking.status === "cancelled"
+                ? "bg-red-500/10 text-red-400 border-red-500/30"
+                : "bg-amber-500/10 text-amber-400 border-amber-500/30"
+          }`}
         >
           {booking.status}
         </span>
       </div>
 
-      <div className="mt-4 space-y-2">
-        <p>
-          <strong>Route:</strong> {booking.flights?.origin}
-          {" → "}
-          {booking.flights?.destination}
-        </p>
+      {/* Route banner */}
+      <div className="bg-slate-800 px-6 py-3 flex items-center justify-between">
+        <div className="text-center">
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest">
+            From
+          </p>
+          <p className="text-white text-lg font-bold">
+            {booking.flights?.origin}
+          </p>
+        </div>
 
-        <p>
-          <strong>Departure:</strong>{" "}
-          {new Date(booking.flights?.departs_at).toLocaleString()}
-        </p>
+        <div className="flex-1 flex items-center justify-center gap-1 px-4">
+          <div className="h-px flex-1 bg-slate-600" />
+          <span className="text-slate-400 text-xs">✈</span>
+          <div className="h-px flex-1 bg-slate-600" />
+        </div>
 
-        <p>
-          <strong>Seat:</strong> {booking.seats?.seat_number}
-        </p>
+        <div className="text-center">
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest">
+            To
+          </p>
+          <p className="text-white text-lg font-bold">
+            {booking.flights?.destination}
+          </p>
+        </div>
+      </div>
 
-        <p>
-          <strong>Class:</strong> {booking.seats?.class}
-        </p>
+      {/* Perforation divider */}
+      <div className="relative flex items-center">
+        <div className="w-5 h-5 rounded-full bg-slate-100 -ml-2.5 border border-slate-100 z-10" />
+        <div className="flex-1 border-t-2 border-dashed border-slate-200 mx-1" />
+        <div className="w-5 h-5 rounded-full bg-slate-100 -mr-2.5 border border-slate-100 z-10" />
+      </div>
 
-        <p>
-          <strong>PNR:</strong> {booking.pnr_code}
-        </p>
+      {/* Details grid */}
+      <div className="px-6 py-5 grid grid-cols-2 gap-x-6 gap-y-4">
+        <div>
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+            Departure
+          </p>
+          <p className="text-slate-800 text-sm font-semibold">
+            {new Date(booking.flights?.departs_at).toLocaleString()}
+          </p>
+        </div>
 
-        <p>
-          <strong>Total:</strong> ৳{booking.total_price}
+        <div>
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+            PNR
+          </p>
+          <p className="text-slate-800 text-sm font-semibold tracking-widest">
+            {booking.pnr_code}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+            Seat
+          </p>
+          <p className="text-slate-800 text-sm font-semibold">
+            {booking.seats?.seat_number}
+          </p>
+        </div>
+
+        <div>
+          <p className="text-slate-400 text-[10px] uppercase tracking-widest mb-0.5">
+            Class
+          </p>
+          <p className="text-slate-800 text-sm font-semibold capitalize">
+            {booking.seats?.class}
+          </p>
+        </div>
+      </div>
+
+      {/* Price footer */}
+      <div className="mx-6 mb-5 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 flex justify-between items-center">
+        <p className="text-slate-400 text-[10px] uppercase tracking-widest">
+          Total Fare
+        </p>
+        <p className="text-slate-900 text-lg font-bold">
+          ৳{booking.total_price}
         </p>
       </div>
 
+      {/* Actions */}
       {booking.status === "confirmed" && (
-        <div className="mt-4 flex gap-2">
+        <div className="px-6 pb-5 flex gap-3">
           <CancelBookingButton bookingId={booking.id} />
-
           <RescheduleButton bookingId={booking.id} />
         </div>
       )}

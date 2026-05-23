@@ -9,13 +9,18 @@ export default function RescheduleButton({ bookingId }: { bookingId: string }) {
     <button
       onClick={() => router.push(`/reschedule/${bookingId}`)}
       className="
-        border
-        px-3
-        py-1
-        rounded
+        flex items-center gap-1.5
+        px-4 py-2 rounded-xl
+        text-sm font-semibold tracking-wide
+        text-slate-600
+        border border-slate-200
+        bg-slate-50
+        hover:bg-slate-900 hover:text-white hover:border-slate-900
+        transition-all duration-200
       "
     >
-      Reschedule
+      <span>↺</span>
+      <span>Reschedule</span>
     </button>
   );
 }
